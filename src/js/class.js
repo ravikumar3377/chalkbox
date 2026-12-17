@@ -50,7 +50,7 @@
   };
 
   CB.tools['qr-code-maker'] = root => {
-    root.innerHTML = `<div class="split"><div>${field('text', 'Link or text', 'https://tools.trylearnai.io', { area: 3 })}<div class="fields">${field('ink', 'Colour', '#000000', { type: 'color' })}${field('ec', 'Damage protection', 'M', { opts: [['L', 'Low: simplest pattern'], ['M', 'Medium'], ['H', 'High: for posters']] })}${field('cap', 'Words under the code', 'Scan to join the class')}</div>
+    root.innerHTML = `<div class="split"><div>${field('text', 'Link or text', 'https://menti.trylearnai.io', { area: 3 })}<div class="fields">${field('ink', 'Colour', '#000000', { type: 'color' })}${field('ec', 'Damage protection', 'M', { opts: [['L', 'Low: simplest pattern'], ['M', 'Medium'], ['H', 'High: for posters']] })}${field('cap', 'Words under the code', 'Scan to join the class')}</div>
       <button id="go" class="main">Download PNG</button> <button id="svg">Download SVG</button></div><figure><canvas id="pv"></canvas></figure></div>`;
     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
     let qr; const build = () => { const t = val('text'); if (!t) { qr = null; say('Type a link or some text.', true); return; } try { qr = qrcode(0, val('ec')); qr.addData(t); qr.make(); say(''); } catch { qr = null; say('That is too long for one QR code. Use a shorter link.', true); } };
