@@ -1,0 +1,15 @@
+{
+  "name": "chalkbox",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
+    "fflate": "^0.8.2",
+    "pdf-lib": "^1.17.1",
+    "qrcode-generator": "^1.4.4"
+  },
+  "private": "true",
+  "type": "module"
+}
